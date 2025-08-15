@@ -1,0 +1,367 @@
+/* MoonMind - Hack Your Life Reminder Styles */
+:root {
+  --purple: #A287C4;
+  --pink: #F7C1D9;
+  --blue: #96BFE3;
+  --yellow: #FFDC92;
+  --dark-bg: #1E1B2E;
+  --deep-blue: #0D0B1E;
+  --light-shadow: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #2A1B3D, #1B2951, #0D0B1E, #1E1B2E);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+  color: white;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  margin-top: 80px;
+  transition: all 0.3s ease;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  background: linear-gradient(45deg, var(--purple), var(--pink), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  background: transparent;
+  border: 2px solid var(--purple);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--purple);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(162, 135, 196, 0.6), 0 0 20px rgba(162, 135, 196, 0.4);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+section {
+  display: none;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+}
+
+section.active {
+  display: block;
+}
+
+section h2 {
+  color: var(--pink);
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+section h3 {
+  color: var(--blue);
+  margin-bottom: 15px;
+  margin-top: 25px;
+  font-size: 1.4rem;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+input[type="text"],
+input[type="date"],
+textarea {
+  flex: 1;
+  padding: 12px 15px;
+  border: 2px solid var(--purple);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 16px;
+  min-width: 200px;
+  resize: vertical;
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.submit-btn, .ai-btn {
+  background: linear-gradient(45deg, var(--purple), var(--pink));
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover, .ai-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(162, 135, 196, 0.3);
+}
+
+.ai-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  background: rgba(255, 255, 255, 0.1);
+  margin: 10px 0;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(5px);
+}
+
+.note-date {
+  color: var(--yellow);
+  font-size: 0.9rem;
+  margin-left: 10px;
+}
+
+.delete-btn {
+  background: var(--pink);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: var(--purple);
+  transform: scale(1.1);
+}
+
+/* AI Section Styles */
+.ai-section {
+  background: rgba(150, 191, 227, 0.1);
+  border: 2px solid var(--blue);
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 25px;
+}
+
+.ai-response {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  min-height: 100px;
+  border-left: 4px solid var(--blue);
+}
+
+.ai-loading {
+  text-align: center;
+  color: var(--blue);
+  font-style: italic;
+}
+
+/* Theme Toggle Button */
+#themeToggle {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid var(--pink);
+  border-radius: 50px;
+  padding: 12px 16px;
+  color: var(--pink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  font-size: 1.2rem;
+  min-width: 60px;
+  text-align: center;
+}
+
+#themeToggle:hover {
+  background: var(--pink);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 5px 20px rgba(247, 193, 217, 0.4);
+}
+
+/* Light Mode Styles */
+body.light-mode {
+  background: linear-gradient(135deg, #F7C1D9, #E8A5C4, #A287C4, #9B7CB6);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+  color: var(--deep-blue);
+}
+
+body.light-mode .container {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode nav button {
+  color: var(--deep-blue);
+  border-color: #9B7CB6;
+}
+
+body.light-mode nav button:hover,
+body.light-mode nav button.active {
+  background: #9B7CB6;
+  color: white;
+  box-shadow: 0 8px 25px rgba(155, 124, 182, 0.6), 0 0 20px rgba(155, 124, 182, 0.4);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+body.light-mode section {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--deep-blue);
+}
+
+body.light-mode section h2 {
+  color: #9B7CB6;
+}
+
+body.light-mode section h3 {
+  color: #4A5D7A;
+}
+
+body.light-mode li {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--deep-blue);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .note-date {
+  color: #E6A853;
+}
+
+body.light-mode .delete-btn {
+  background: #E8A5C4;
+  color: white;
+}
+
+body.light-mode .delete-btn:hover {
+  background: #9B7CB6;
+}
+
+body.light-mode .submit-btn, body.light-mode .ai-btn {
+  background: linear-gradient(45deg, #9B7CB6, #E8A5C4);
+}
+
+body.light-mode input[type="text"],
+body.light-mode input[type="date"],
+body.light-mode textarea {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--deep-blue);
+  border-color: #9B7CB6;
+}
+
+body.light-mode input[type="text"]::placeholder,
+body.light-mode textarea::placeholder {
+  color: rgba(13, 11, 30, 0.6);
+}
+
+body.light-mode #themeToggle {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #9B7CB6;
+  color: #9B7CB6;
+}
+
+body.light-mode #themeToggle:hover {
+  background: #9B7CB6;
+  color: white;
+  box-shadow: 0 5px 20px rgba(155, 124, 182, 0.4);
+}
+
+body.light-mode .ai-section {
+  background: rgba(74, 93, 122, 0.1);
+  border-color: #4A5D7A;
+}
+
+body.light-mode .ai-response {
+  background: rgba(255, 255, 255, 0.8);
+  border-left-color: #4A5D7A;
+  color: var(--deep-blue);
+}
+
+body.light-mode .ai-loading {
+  color: #4A5D7A;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    margin-top: 60px;
+    padding: 15px;
+  }
+  
+  #themeToggle {
+    top: 15px;
+    right: 15px;
+    padding: 10px 12px;
+  }
+  
+  form {
+    flex-direction: column;
+  }
+  
+  input[type="text"],
+  input[type="date"],
+  textarea {
+    min-width: 100%;
+  }
+}

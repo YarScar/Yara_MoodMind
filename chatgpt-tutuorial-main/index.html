@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MoonMind - Hack Your Life Reminder</title>
+  <link rel="stylesheet" href= "./css/style.css">
+</head>
+<body>
+  <button id="themeToggle">🌙</button>
+  <div class="container">
+    <h1>🌙 MoonMind</h1>
+    <nav>
+      <button class="tab-btn active" data-target="notes">Notes</button>
+      <button class="tab-btn" data-target="calendar">Calendar</button>
+      <button class="tab-btn" data-target="reminder">Reminder</button>
+      <button class="tab-btn" data-target="checklist">Check list</button>
+    </nav>
+
+    <section id="notes" class="active">
+      <h2>Notes</h2>
+      <form id="notesForm">
+        <input type="text" id="noteInput" placeholder="Write a note..." required />
+        <input type="date" id="noteDate" />
+        <button id="addNoteBtn" type="submit" onclick="" class="submit-btn">Add Note</button>
+      </form>
+
+      <ul id="notesList"></ul>
+
+      <!-- AI Chat Section -->
+      <div class="ai-section">
+        <h3>🤖 AI Assistant</h3>
+        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 15px;">Ask AI anything about your notes</p>
+        
+        <textarea id="user-input" placeholder="Ask AI to organize, categorize, improve your notes, or ask any question..." rows="4"></textarea>
+        <div style="margin-top: 10px;">
+          <button class="ai-btn" onclick="sendToChatGPT()" id="send-btn">Send to AI</button>
+        </div>
+
+        <div class="ai-response" id="ai-response" >
+          <div id="aiResponseContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calendar">
+      <h2>Calendar</h2>
+      <form id="calendarForm">
+        <input type="date" id="calendarDate" required />
+        <input type="text" id="calendarNote" placeholder="Write a note for this date..." required />
+        <button type="submit" class="submit-btn">Add to Calendar</button>
+      </form>
+      <ul id="calendarList"></ul>
+    </section>
+
+    <section id="reminder">
+      <h2>Reminder</h2>
+      <form id="reminderForm">
+        <input type="text" id="reminderInput" placeholder="Enter a reminder..." required />
+        <input type="date" id="reminderDate" />
+        <button type="submit" class="submit-btn">Add Reminder</button>
+      </form>
+      <ul id="reminderList"></ul>
+    </section>
+
+    <section id="checklist">
+      <h2>Check list</h2>
+      <form id="checklistForm">
+        <input type="text" id="checklistInput" placeholder="Add checklist item..." required />
+        <input type="date" id="checklistDate" />
+        <button type="submit" class="submit-btn">Add Item</button>
+      </form>
+      <ul id="checklistList"></ul>
+    </section>
+  </div>
+
+  <script src="/js/api.js"></script>
+<script>
+
+  // Add Note (JS Button) functionality
+    document.getElementById('addNoteBtn').addEventListener('click', function() {
+
+      const noteText = document.getElementById('noteInput').value;
+      const noteDate = document.getElementById('noteDate').value;
+
+      if (!noteText) {
+        alert('Please enter a note!');
+        return;
+      }
+      console.log("Added Button to Add Notes")
+      
+      const notesList = document.getElementById('notesList');
+
+      const li = document.createElement('li');
+            li.innerHTML = `<span>${noteText} ${noteDate ? `<span class="note-date">(${noteDate})</span>` : ''}</span> <button class="delete-btn" onclick="this.parentElement.remove()">Delete</button>`;
+            notesList.appendChild(li);
+            document.getElementById('noteInput').value = '';
+            document.getElementById('noteDate').value = '';
+    });
+</script>
+</body>
+</html>
